@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conecta Play RECARGAS — Depoimentos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+            color: #fff;
+            background-color: #121212; /* Fundo preto */
+        }
+        h1, h2 { color: #fff; text-align: center; }
+        h1 { font-size: 2.5em; margin-bottom: 10px; }
+        .stars { color: #ffd700; font-size: 1.2em; }
+        .testimonial {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-left: 4px solid #007bff;
+            background: #222; /* Fundo das seções de depoimentos */
+            border-radius: 5px;
+        }
+        .whatsapp-btn {
+            display: inline-block;
+            background: linear-gradient(45deg, #0f4b6e, #1e9d6c); /* Gradiente azul escuro e verde */
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 25px;
+            margin: 10px 0;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .whatsapp-btn:hover {
+            background: linear-gradient(45deg, #128C7E, #1e9d6c); /* Gradiente mais forte */
+        }
+        form {
+            margin-top: 30px;
+            padding: 20px;
+            background: #333; /* Fundo escuro */
+            border-radius: 10px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #555; /* Borda mais suave */
+            border-radius: 5px;
+            box-sizing: border-box;
+            background-color: #444; /* Fundo dos campos de input */
+            color: #fff;
+        }
+        button {
+            background: linear-gradient(45deg, #0f4b6e, #1e9d6c); /* Gradiente azul escuro e verde */
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            width: 100%;
+        }
+        button:hover {
+            background: linear-gradient(45deg, #128C7E, #1e9d6c); /* Gradiente mais forte */
+        }
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 0.9em;
+            color: #ccc;
+        }
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            h1 { font-size: 2em; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Conecta Play RECARGAS</h1>
+        <p style="text-align: center; font-size: 1.1em;">Canais HD · Suporte 24h · Teste grátis</p>
+    </header>
+    <main>
+        <h2>Depoimentos reais dos nossos clientes</h2>
+        <p>Confira as experiências de quem já usa a Conecta Play RECARGAS. Todos os depoimentos são verificados para garantir qualidade e autenticidade.</p>
+       
+        <a href="https://wa.me/5545999903547?text=Ol%C3%A1%2C%20quero%20teste%20gr%C3%A1tis%20da%20Conecta%20Play%20RECARGAS" class="whatsapp-btn">Quero Teste Grátis</a>
+        <section>
+            <h3>O que nossos clientes dizem</h3>
+           
+            <div class="testimonial">
+                <p class="stars">★★★★★</p>
+                <p>Instalação rápida, imagem excelente e atendimento muito educado.</p>
+                <cite>— Carlos · Nota: 5</cite>
+            </div>
+           
+            <div class="testimonial">
+                <p class="stars">★★★★★</p>
+                <p>Suporte me ajudou e instalou tudo. Funcionando 100%.</p>
+                <cite>— Fernanda · Nota: 5</cite>
+            </div>
+           
+            <!-- Mais depoimentos podem ser adicionados aqui ou carregados dinamicamente -->
+        </section>
+        <section>
+            <h4>Compartilhe sua experiência</h4>
+            <p>Seu depoimento ajuda outros clientes. Envie o seu e ele será adicionado em breve após verificação.</p>
+           
+            <form action="/submit-testimonial" method="POST">
+                <input type="text" name="name" placeholder="Seu nome" required>
+                <input type="email" name="email" placeholder="Seu email (opcional)">
+                <input type="tel" name="whatsapp" placeholder="Seu WhatsApp (opcional)">
+                <textarea name="message" placeholder="Conte-nos sobre sua experiência com a Conecta Play RECARGAS" rows="4" required></textarea>
+                <input type="file" name="photo" accept="image/*" placeholder="Foto opcional (para comprovar sua experiência)">
+                <button type="submit">Enviar Depoimento</button>
+            </form>
+           
+            <p style="font-size: 0.9em; color: #ccc;">Você receberá uma confirmação via WhatsApp (se fornecer o número) assim que enviarmos.</p>
+           
+            <a href="https://wa.me/5545999903547?text=Ol%C3%A1%2C%20quero%20teste%20gr%C3%A1tis%20da%20Conecta%20Play%20RECARGAS" class="whatsapp-btn">Fale Conosco no WhatsApp</a>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2025 Conecta Play RECARGAS. Todos os direitos reservados.</p>
+    </footer>
+    <script>
+        // Script para carregar depoimentos de approved.json dinamicamente
+        fetch('approved.json')
+        .then(res => res.json())
+        .then(data => {
+            const section = document.querySelector('section h3').parentElement;
+            data.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'testimonial';
+                div.innerHTML = `<p class="stars">${'★'.repeat(item.rating)}</p><p>${item.message}</p><cite>— ${item.name} · Nota: ${item.rating}</cite>`;
+                section.appendChild(div);
+            });
+        })
+        .catch(err => console.log('Erro ao carregar depoimentos:', err));
+    </script>
+</body>
+</html>
